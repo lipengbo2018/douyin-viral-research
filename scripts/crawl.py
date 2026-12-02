@@ -32,7 +32,7 @@ from kw import expand  # noqa: E402
 def make_batch_dir(core: str) -> Path:
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     safe = re.sub(r'[\\/:*?"<>|\s]+', "_", core)[:24] or "batch"
-    d = Path(CFG["output_root"]) / f"{stamp}_{safe}"
+    d = (HERE / CFG["output_root"]).resolve() / f"{stamp}_{safe}"
     for sub in ("raw", "asr", "frames"):
         (d / sub).mkdir(parents=True, exist_ok=True)
     return d
@@ -41,7 +41,7 @@ def make_batch_dir(core: str) -> Path:
 def build_cmd(keywords: list[str], batch: Path, max_notes: int, headless: bool, get_comment: bool) -> list[str]:
     c = CFG["crawl"]
     return [
-        CFG["mediacrawler_python"],
+        str((HERE / CFG["mediacrawler_python"]).resolve()),
         "main.py",
         "--platform", c.get("platform", "dy"),
         "--lt", "qrcode",
@@ -58,7 +58,7 @@ def build_cmd(keywords: list[str], batch: Path, max_notes: int, headless: bool, 
 
 
 def run_crawler(cmd: list[str], timeout: int = 900) -> tuple[int, str]:
-    root = CFG["mediacrawler_root"]
+    root = (HERE / CFG["mediacrawler_root"]).resolve()
     t0 = time.time()
     p = subprocess.run(cmd, cwd=root, capture_output=True, text=True,
                        encoding="utf-8", errors="replace", timeout=timeout)

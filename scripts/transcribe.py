@@ -62,7 +62,7 @@ def to_wav(src: Path, dst: Path, max_seconds: int) -> bool:
 
 def load_model():
     from faster_whisper import WhisperModel
-    model_dir = CFG["whisper_model"]
+    model_dir = str((HERE / CFG["whisper_model"]).resolve())
     if not Path(model_dir).exists():
         raise SystemExit(f"本地 whisper 模型不存在：{model_dir}\n先在 ~/.cache/huggingface 下好，或改 config.json")
     return WhisperModel(model_dir, device="cpu", compute_type="int8", local_files_only=True)

@@ -23,9 +23,10 @@ Set-Location ..
 
 ## 2. 安装并配置 Skill
 
-在上级目录下载本仓库后执行：
+在上述共同上级目录克隆本仓库并执行：
 
 ```powershell
+git clone https://github.com/lipengbo2018/douyin-viral-research.git
 Set-Location douyin-viral-research
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -34,7 +35,7 @@ Copy-Item scripts/config.example.json scripts/config.json
 .\.venv\Scripts\python.exe scripts/kw.py --core "AI落地" --intent 教程 --json
 ```
 
-在 `scripts/config.json` 把 `python` 改成 .venv/Scripts/python.exe 的绝对路径，把 `mediacrawler_root` 和 `mediacrawler_python` 分别改成 MediaCrawler 目录和它的 .venv/Scripts/python.exe 的绝对路径。JSON 中路径建议用正斜杠。转写模型与输出默认放在本仓库的 models 和 output 中。
+在 `scripts/config.json` 把 `python` 改成 .venv/Scripts/python.exe 的绝对路径，把 `mediacrawler_root` 和 `mediacrawler_python` 分别改成 MediaCrawler 目录和它的 .venv/Scripts/python.exe 的绝对路径。JSON 中路径建议用正斜杠。转写模型与输出默认放在本仓库的 models 和 output 中。配置文件的相对路径以 scripts 目录为基准。
 
 在 WorkBuddy 导入整个 Skill 目录。也可以直接在本地目录运行以下命令。
 
