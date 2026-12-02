@@ -1,0 +1,29 @@
+{
+  "_说明": "爆款短视频采集链路配置。改路径只需改这里。",
+  "python": "python",
+  "ffmpeg": "ffmpeg",
+  "mediacrawler_root": "../MediaCrawler",
+  "mediacrawler_python": "../MediaCrawler/.venv/Scripts/python.exe",
+  "whisper_model": "../models/faster-whisper-small",
+  "output_root": "../output",
+  "crawl": {
+    "platform": "dy",
+    "max_notes_per_keyword": 20,
+    "start_page": 1,
+    "get_comment": false,
+    "get_media": false,
+    "headless": false
+  },
+  "rank": {
+    "weight_like": 1.0,
+    "weight_comment": 3.0,
+    "weight_collect": 2.5,
+    "weight_share": 4.0,
+    "fresh_days": 90,
+    "fresh_decay": 0.35
+  },
+  "transcribe": {
+    "top_n": 8,
+    "max_seconds": 300
+  }
+}

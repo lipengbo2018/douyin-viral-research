@@ -1,0 +1,9 @@
+scripts/config.json
+output/
+models/
+.venv/
+__pycache__/
+*.pyc
+.env
+*cookie*
+*.log
